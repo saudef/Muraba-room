@@ -17,7 +17,17 @@
   body { color: var(--text); font-family: 'Plex', -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
   .g { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); transition: opacity .4s var(--ease); }
   .g.is-leaving { opacity: 0; }
-  .pane { background: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 5vw, 64px); }
+  .pane { position: relative; overflow: hidden; background: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 5vw, 64px); isolation: isolate; }
+  .pane::before { content: ''; position: absolute; inset: 0; z-index: -1;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 44px 44px; background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(120% 90% at 100% 100%, #000 0%, rgba(0,0,0,.55) 45%, transparent 80%); mask-image: radial-gradient(120% 90% at 100% 100%, #000 0%, rgba(0,0,0,.55) 45%, transparent 80%);
+    opacity: 0; transition: opacity 1.6s var(--ease) .1s; }
+  .is-in .pane::before { opacity: 1; }
+  .pane .mono { position: absolute; z-index: -1; right: -0.2em; bottom: -0.24em; font-size: clamp(280px, 36vw, 540px); font-weight: 700; line-height: 1; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.16); user-select: none; pointer-events: none; transform: translateY(12px); opacity: 0; transition: opacity 1.4s var(--ease) .25s, transform 1.4s var(--ease) .25s; }
+  .is-in .pane .mono { opacity: 1; transform: none; }
+  .pane .ln { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #fff; transition: width 1.2s var(--ease) .4s; }
+  .is-in .pane .ln { width: 96px; }
   .mark { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .02em; color: rgba(255,255,255,.72); }
   .mark i { width: 30px; height: 30px; display: grid; place-items: center; background: #fff; color: var(--ink); font-style: normal; font-weight: 700; font-size: 15px; }
   .pane h1 { margin: 0; font-weight: 700; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em; }
@@ -52,14 +62,16 @@
     .g { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
     .pane { padding: 22px 20px 26px; gap: 34px; }
     .pane .rule, .pane .conf { display: none; }
+    .pane .mono { font-size: 220px; right: -0.05em; bottom: -0.28em; }
     .formside { padding: 28px 20px 40px; align-content: start; }
   }
-  @media (prefers-reduced-motion: reduce) { .g, .card { transition: none; transform: none; opacity: 1; } .capture.is-shake, .btn.is-busy { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .g, .card, .pane::before, .pane .mono, .pane .ln { transition: none; transform: none; opacity: 1; } .capture.is-shake, .btn.is-busy { animation: none; } }
 </style>
 </head>
 <body>
 <main class="g" id="gate">
   <section class="pane">
+    <div class="mono" aria-hidden="true">M</div><span class="ln" aria-hidden="true"></span>
     <div class="mark"><i>M</i>Data Room</div>
     <div>
       <h1>Project Muraba</h1>
@@ -86,7 +98,7 @@
     </div>
   </section>
 </main>
-<script type="application/json" id="gate-vault">{"v":1,"room":"muraba","supabase":{"url":"https://oniwlmuorldbztwqikno.supabase.co","key":"sb_publishable_U-VfCjA3X4lLID8roDyY2g_oDVH6Bi2"},"payload":{"iv":"7XNMlUOgHkML7TEH","src":"room-9dc2ffa32b97.bin","size":16305606}}</script>
+<script type="application/json" id="gate-vault">{"v":1,"room":"muraba","supabase":{"url":"https://oniwlmuorldbztwqikno.supabase.co","key":"sb_publishable_U-VfCjA3X4lLID8roDyY2g_oDVH6Bi2"},"payload":{"iv":"/W6nsUA6l/ihUOhX","src":"room-a72558af9288.bin","size":16309177}}</script>
 <script>
 (function () {
   'use strict';
